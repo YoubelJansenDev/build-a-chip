@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js / Vercel
+.next/
+frontend/.next/
+out/
+.vercel/
+frontend/.vercel/
+
+# Go backend artifacts & local fallback store
+backend/chipmaker-server.exe
+backend/chipmaker-server.exe~
+*.exe
+*.exe~
+backend/data/
+
+# Environment
+.env
+.env.local
+frontend/.env.local
+backend/.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
