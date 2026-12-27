@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ChipWorkspaceProvider } from "@/context/ChipWorkspaceContext";
 import { Navbar } from "@/components/Navbar";
+import { OnboardingTour } from "@/components/OnboardingTour";
 
 export const metadata: Metadata = {
   title: "SiliconForge — Simulator Perancangan Chip, EUV & Benchmark",
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body className="cleanroom-bg antialiased">
         <ChipWorkspaceProvider>
           <Navbar />
+          <OnboardingTour />
           <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
             {children}
           </main>

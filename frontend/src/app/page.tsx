@@ -71,6 +71,7 @@ export default function StudioPage() {
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
+            data-tour="ai-manual"
             onClick={handleCopyAiSpec}
             className="flex items-center gap-1.5 rounded-xl border border-violet-300 dark:border-violet-700/60 bg-violet-50 dark:bg-violet-900/30 px-3.5 py-2.5 text-xs font-semibold text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-900/50 transition"
           >
@@ -88,6 +89,7 @@ export default function StudioPage() {
 
           <button
             type="button"
+            data-tour="fabricate-cta"
             onClick={handleFabricate}
             disabled={!compileResult?.success || isFabricating}
             className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:brightness-110 transition disabled:opacity-40"
@@ -105,8 +107,12 @@ export default function StudioPage() {
           <CodeEditor />
         </div>
         <div className="space-y-5 lg:col-span-6">
-          <DieFloorplanCanvas compileResult={compileResult} />
-          <VerificationSuitePanel compileResult={compileResult} />
+          <div data-tour="floorplan">
+            <DieFloorplanCanvas compileResult={compileResult} />
+          </div>
+          <div data-tour="verification">
+            <VerificationSuitePanel compileResult={compileResult} />
+          </div>
         </div>
       </div>
     </div>

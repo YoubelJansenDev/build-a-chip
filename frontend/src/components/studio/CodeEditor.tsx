@@ -92,7 +92,10 @@ export function CodeEditor() {
   return (
     <div className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#161d2b] shadow-sm overflow-hidden transition-colors">
       {/* Mode Switcher + Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#121826] px-4 py-3">
+      <div
+        data-tour="mode-preset"
+        className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#121826] px-4 py-3"
+      >
         <div className="flex flex-wrap items-center gap-2">
           {/* Guided / Advance Toggle */}
           <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-200/70 dark:bg-[#0f141e] p-0.5 text-[11px] font-semibold">
@@ -164,7 +167,10 @@ export function CodeEditor() {
       </div>
 
       {/* Quick Process Node Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#131a27] px-4 py-2">
+      <div
+        data-tour="node-bar"
+        className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#131a27] px-4 py-2"
+      >
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
             <Sparkles className="h-3 w-3 text-violet-600 dark:text-violet-400" />

@@ -23,6 +23,9 @@ export type EditorMode = "siliconhdl" | "verilog";
 interface ChipWorkspaceContextValue {
   theme: ThemeMode;
   toggleTheme: () => void;
+  tourOpen: boolean;
+  startTour: () => void;
+  closeTour: () => void;
   editorMode: EditorMode;
   switchEditorMode: (mode: EditorMode) => void;
   health: HealthResponse | null;
@@ -87,6 +90,7 @@ export function ChipWorkspaceProvider({
   children: React.ReactNode;
 }) {
   const [theme, setTheme] = useState<ThemeMode>("light");
+  const [tourOpen, setTourOpen] = useState<boolean>(false);
   const [editorMode, setEditorMode] = useState<EditorMode>("siliconhdl");
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -110,7 +114,7 @@ export function ChipWorkspaceProvider({
   const [chips, setChips] = useState<ChipRecord[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Hydrate saved theme preference
+  // Hydrate saved theme preference & first-time interactive onboarding tour
   useEffect(() => {
     try {
       const saved = localStorage.getItem("sf-theme");
@@ -118,6 +122,23 @@ export function ChipWorkspaceProvider({
         setTheme(saved);
         document.documentElement.classList.toggle("dark", saved === "dark");
       }
+      const seenTour = localStorage.getItem("siliconforge_tour_seen_v1");
+      if (seenTour !== "1") {
+        setTourOpen(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const startTour = useCallback(() => {
+    setTourOpen(true);
+  }, []);
+
+  const closeTour = useCallback(() => {
+    setTourOpen(false);
+    try {
+      localStorage.setItem("siliconforge_tour_seen_v1", "1");
     } catch {
       // ignore storage errors
     }
@@ -310,6 +331,9 @@ export function ChipWorkspaceProvider({
       value={{
         theme,
         toggleTheme,
+        tourOpen,
+        startTour,
+        closeTour,
         editorMode,
         switchEditorMode,
         health,

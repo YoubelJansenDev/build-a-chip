@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Archive,
   BookOpen,
@@ -10,6 +10,7 @@ import {
   Cpu,
   Database,
   Gauge,
+  HelpCircle,
   Moon,
   Sparkles,
   Sun,
@@ -26,8 +27,23 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { health, activeChip, compileResult, backendOnline, theme, toggleTheme } =
-    useChipWorkspace();
+  const router = useRouter();
+  const {
+    health,
+    activeChip,
+    compileResult,
+    backendOnline,
+    theme,
+    toggleTheme,
+    startTour,
+  } = useChipWorkspace();
+
+  const handleOpenTour = () => {
+    if (pathname !== "/") {
+      router.push("/");
+    }
+    startTour();
+  };
 
   const dbLabel =
     health?.storageMode === "postgres"
@@ -123,6 +139,17 @@ export function Navbar() {
             <Database className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{dbLabel}</span>
           </div>
+
+          <button
+            type="button"
+            onClick={handleOpenTour}
+            aria-label="Buka Tur Panduan"
+            title="Buka Panduan Interaktif Pemula"
+            className="flex h-8 items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#1c2536] px-2 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition"
+          >
+            <HelpCircle className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+            <span className="hidden sm:inline">Panduan</span>
+          </button>
 
           <button
             type="button"
